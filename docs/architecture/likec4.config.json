@@ -1,0 +1,8 @@
+{
+  "$schema": "https://likec4.dev/schemas/config.json",
+  "name": "lean-sage-port",
+  "title": "Lean Sage port: implemented source architecture architecture",
+  "metadata": {
+    "description": "Source-derived semantic architecture at 49450d7248234384d3c9505e95ceff05dd343e64"
+  }
+}

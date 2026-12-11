@@ -1,5 +1,7 @@
 # lean-sage-port
 
+[Architecture map](ARCHITECTURE.md) — implemented subsystems, source references, diagrams and machine-readable model.
+
 Native Lean computation for the mathematical functionality of the SageMath source.
 
 Start with the [project constitution](.specify/memory/constitution.md) and the

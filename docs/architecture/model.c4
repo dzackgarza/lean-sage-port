@@ -1,0 +1,371 @@
+// Canonical semantic model; native exports are generated with LikeC4 1.61.1.
+specification {
+  element repository
+  element application
+  element library
+  element subsystem
+  element datastore { style { shape cylinder } }
+  element externalProcess
+  element externalService
+  element actor
+  tag owned
+  tag upstream
+  tag external
+  tag generated
+  tag build
+  tag test
+  tag legacy
+}
+
+model {
+  project = repository "Lean Sage port: implemented source architecture" {
+    #owned
+    description "The implemented tree contains a Python Sage-source inventory/coverage tool and small executable Lean/Hex arithmetic probes. Capability/reuse records and generated reports are inputs/outputs of that tool; they are not themselves implementations of a complete native Sage replacement."
+    technology "Python/Cyclopts/Pydantic/Cython parser; Lean/Hex/Mathlib"
+    metadata {
+      sourcePaths ["tools/inventory/src/sage_inventory/cli.py", "Probes/Main.lean", "lakefile.toml"]
+      ownership "Architecture is derived from Python/Lean definitions and manifests. Existing capability audits, worklog conclusions and architecture/specification prose were not used to infer implemented subsystems."
+      sourceRevision "49450d7248234384d3c9505e95ceff05dd343e64"
+    }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/cli.py "tools/inventory/src/sage_inventory/cli.py"
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/Probes/Main.lean "Probes/Main.lean"
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/lakefile.toml "lakefile.toml"
+    cli = subsystem "Inventory CLI" {
+      #owned
+      description "Cyclopts exposes index, coverage, category coverage/reconciliation, reconnaissance, capability evidence, remaining entities and dependency-graph commands. It renders summaries and reports validation failures."
+      metadata {
+        sourcePaths ["tools/inventory/src/sage_inventory/cli.py"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/cli.py "tools/inventory/src/sage_inventory/cli.py"
+    }
+    models = subsystem "Typed inventory contracts" {
+      #owned
+      description "Strict Pydantic models define source/baseline revision, entities/modules/manual placements/packages, capabilities/reuse/exclusions, worklog batches, coverage states and dependency graphs. These are data validation contracts."
+      metadata {
+        sourcePaths ["tools/inventory/src/sage_inventory/models.py"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/models.py "tools/inventory/src/sage_inventory/models.py"
+    }
+    index = subsystem "Pinned checkout index orchestration" {
+      #owned
+      description "Checks the configured Sage indexed paths for uncommitted changes, reads version/HEAD, scans Python/Cython files in a ProcessPoolExecutor, resolves known imported modules, joins manual/package metadata and writes sorted JSONL, deterministic gzip entities and summary JSON."
+      metadata {
+        sourcePaths ["tools/inventory/src/sage_inventory/index.py"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/index.py "tools/inventory/src/sage_inventory/index.py"
+    }
+    scan = subsystem "Python and Cython source extraction" {
+      #owned
+      description "Uses Python ast and Cython.Compiler parsers for classes/functions/methods, imports/cimports/lazy imports and source positions. Extracts docstring doctest/citation markers, detects selected engine imports and feature annotations, and deduplicates repeated entity definitions."
+      metadata {
+        sourcePaths ["tools/inventory/src/sage_inventory/scan.py"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/scan.py "tools/inventory/src/sage_inventory/scan.py"
+    }
+    manual = subsystem "Reference-manual placement parser" {
+      #owned
+      description "Traverses reStructuredText toctree entries and heading structure, assigning each documented module its first section placement with a visited-document guard. Manual placement is metadata; it does not bound the scanned source."
+      metadata {
+        sourcePaths ["tools/inventory/src/sage_inventory/manual.py"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/manual.py "tools/inventory/src/sage_inventory/manual.py"
+    }
+    packages = subsystem "Sage package metadata reader" {
+      #owned
+      description "Reads build/pkgs directory type/version/SPKG.rst information into package records, including license section and upstream URL."
+      metadata {
+        sourcePaths ["tools/inventory/src/sage_inventory/packages.py"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/packages.py "tools/inventory/src/sage_inventory/packages.py"
+    }
+    coverage = subsystem "Record selection and coverage classification" {
+      #owned
+      description "Loads TOML capabilities/exclusions/reuse/category/worklog inputs; shell-pattern selectors map records to indexed entities. Validates revision credit, exact credited module names, referenced IDs and nonempty selections, then computes state counts and remaining rows. These states describe supplied records, not independent proof of their correctness."
+      metadata {
+        sourcePaths ["tools/inventory/src/sage_inventory/coverage.py"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/coverage.py "tools/inventory/src/sage_inventory/coverage.py"
+    }
+    categories = subsystem "Category inventory coverage" {
+      #owned
+      description "Selects public entities located in the manual categories section, joins explicit category/operation selectors and counts represented/provisional/catalogue-mapped/absent records and missing entities."
+      metadata {
+        sourcePaths ["tools/inventory/src/sage_inventory/categories.py"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/categories.py "tools/inventory/src/sage_inventory/categories.py"
+    }
+    reconciliation = subsystem "Category-to-research-role join" {
+      #owned
+      description "Reads research role CSV and category TOML, joins them to indexed public category entities and emits recorded/provisional/research-role-only/open-unmatched statuses. Unmatched entities remain open."
+      metadata {
+        sourcePaths ["tools/inventory/src/sage_inventory/category_reconciliation.py"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/category_reconciliation.py "tools/inventory/src/sage_inventory/category_reconciliation.py"
+    }
+    evidence = subsystem "Capability source and oracle expansion" {
+      #owned
+      description "Expands selectors to entity IDs, source paths/lines, doctest counts, citations and imported engine markers. Reports broad/empty/overlapping selectors and required test-input metadata, then writes JSON. It does not execute those oracle inputs."
+      metadata {
+        sourcePaths ["tools/inventory/src/sage_inventory/evidence.py"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/evidence.py "tools/inventory/src/sage_inventory/evidence.py"
+    }
+    reconnaissance = subsystem "Module/entity report materialization" {
+      #owned
+      description "Joins coverage classifications to modules, manual sections and importing sections; writes per-module JSON and deterministic compressed entity rows."
+      metadata {
+        sourcePaths ["tools/inventory/src/sage_inventory/reconnaissance.py"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/reconnaissance.py "tools/inventory/src/sage_inventory/reconnaissance.py"
+    }
+    graph = subsystem "Capability dependency graph" {
+      #owned
+      description "Resolves depends_on against declared capability IDs, rejects duplicates/unknowns, performs DFS cycle detection and assigns prerequisite levels and reverse dependents. Exports a typed dependency graph."
+      metadata {
+        sourcePaths ["tools/inventory/src/sage_inventory/graph.py"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/graph.py "tools/inventory/src/sage_inventory/graph.py"
+    }
+    records = datastore "Inventory inputs and generated artifacts" {
+      #owned
+      description "Baseline paths and capability/reuse/category TOML records configure the tool. Index JSONL/gzip and coverage/evidence/graph/reconciliation reports are stored outputs. Their programmatically consumed fields are mapped through the typed readers; their historical conclusions are not imported into this architecture."
+      metadata {
+        sourcePaths ["tools/inventory/src/sage_inventory/models.py", "tools/inventory/src/sage_inventory/coverage.py"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/models.py "tools/inventory/src/sage_inventory/models.py"
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/coverage.py "tools/inventory/src/sage_inventory/coverage.py"
+    }
+    probes = library "Lean/Hex executable probes" {
+      #owned
+      description "The small Lean library and executable test runtime-selected arithmetic constructions through external Hex and Mathlib. They do not import Sage or implement the indexed capability catalogue."
+      metadata {
+        sourcePaths ["Probes.lean", "Probes/Main.lean"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/Probes.lean "Probes.lean"
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/Probes/Main.lean "Probes/Main.lean"
+      generic = subsystem "Generic polynomial/matrix composition" {
+        #owned
+        description "Constructs a Hex dense polynomial over a supplied coefficient type, evaluates it, builds/squares a 2x2 matrix and selects an entry. Guard expressions instantiate multiple coefficient carriers."
+        metadata {
+          sourcePaths ["Probes/RuntimeGeneric.lean", "Probes/Versions.lean"]
+          ownership "Repository-maintained implementation in inspected tree"
+        }
+        link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/Probes/RuntimeGeneric.lean "Probes/RuntimeGeneric.lean"
+        link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/Probes/Versions.lean "Probes/Versions.lean"
+      }
+      quotient = subsystem "Runtime quotient selection and interpretation probe" {
+        #owned
+        description "Checks prime/bounded characteristic and monic positive-degree modulus, constructs Hex quotient values, composes polynomial/matrix operations and compares selected map examples. Defines a Mathlib quotient interpretation separately; no theorem connecting all Hex operations to that interpretation is supplied here."
+        metadata {
+          sourcePaths ["Probes/RuntimeQuotient.lean"]
+          ownership "Repository-maintained implementation in inspected tree"
+        }
+        link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/Probes/RuntimeQuotient.lean "Probes/RuntimeQuotient.lean"
+      }
+      command = subsystem "Quotient command-line interface" {
+        #owned
+        description "Parses characteristic and comma-separated modulus/input coefficients, calls the runtime quotient probe and prints coefficients plus maps status with distinct invalid-domain/failure exit codes."
+        metadata {
+          sourcePaths ["Probes/Main.lean"]
+          ownership "Repository-maintained implementation in inspected tree"
+        }
+        link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/Probes/Main.lean "Probes/Main.lean"
+      }
+    }
+    engineering = subsystem "Package/environment and acceptance adapters" {
+      #build
+      description "Lake pins Hex and matching Mathlib; Just prepares shared package directories per Mathlib revision, invokes builds/probes/shared no-sorry checks and inventory pytest. Python packaging exposes sage-inventory and declares parser/schema dependencies. These setup/build recipes were inspected, not executed for this documentation."
+      metadata {
+        sourcePaths ["lakefile.toml", "justfile", "tools/inventory/pyproject.toml"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/lakefile.toml "lakefile.toml"
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/justfile "justfile"
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/pyproject.toml "tools/inventory/pyproject.toml"
+    }
+    tests = subsystem "Inventory regression fixtures" {
+      #test
+      description "Tests exercise source parsing, source revision checks, coverage, category joins, dependency graphs, evidence and report generation with local fixtures."
+      metadata {
+        sourcePaths ["tools/inventory/tests/test_inventory.py"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/tests/test_inventory.py "tools/inventory/tests/test_inventory.py"
+    }
+    workflow = subsystem "Inherited development scaffolding" {
+      #upstream, #build
+      description "SpecKit shell/Python scripts and integration resources resolve repository/feature paths, check prerequisites and prepare templates. They are separate from inventory and arithmetic runtime."
+      metadata {
+        sourcePaths [".specify/scripts/bash/common.sh"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/.specify/scripts/bash/common.sh ".specify/scripts/bash/common.sh"
+    }
+  }
+  sage_source = externalProcess "Configured Sage source checkout" {
+    #external
+    description "Supplies Python/Cython source, reference-manual toctrees and distribution package metadata. The inventory reads files and Git identity rather than running Sage computations."
+    technology "Filesystem/Git"
+    metadata {
+      ownership "External dependency; implementation is outside this repository"
+    }
+  }
+  parsers = library "Python AST and Cython compiler parser" {
+    #external
+    description "Owns language parsing and AST/node structure."
+    technology "Python libraries"
+    metadata {
+      ownership "External dependency; implementation is outside this repository"
+    }
+  }
+  hex = library "Hex and Mathlib" {
+    #external
+    description "Supply executable polynomial/matrix/quotient operations and formal mathematical definitions."
+    technology "Pinned Lean libraries"
+    metadata {
+      ownership "External dependency; implementation is outside this repository"
+    }
+  }
+  project.cli -> project.index "Dispatches index command" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/cli.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/cli.py "tools/inventory/src/sage_inventory/cli.py"
+  }
+  project.cli -> project.coverage "Dispatches coverage/remaining" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/cli.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/cli.py "tools/inventory/src/sage_inventory/cli.py"
+  }
+  project.cli -> project.categories "Dispatches category coverage" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/cli.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/cli.py "tools/inventory/src/sage_inventory/cli.py"
+  }
+  project.cli -> project.reconciliation "Dispatches research-role reconciliation" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/cli.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/cli.py "tools/inventory/src/sage_inventory/cli.py"
+  }
+  project.cli -> project.evidence "Dispatches source evidence expansion" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/cli.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/cli.py "tools/inventory/src/sage_inventory/cli.py"
+  }
+  project.cli -> project.reconnaissance "Dispatches report materialization" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/cli.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/cli.py "tools/inventory/src/sage_inventory/cli.py"
+  }
+  project.cli -> project.graph "Dispatches dependency export" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/cli.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/cli.py "tools/inventory/src/sage_inventory/cli.py"
+  }
+  project.index -> sage_source "Checks revision and reads selected source tree" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/index.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/index.py "tools/inventory/src/sage_inventory/index.py"
+  }
+  project.index -> project.scan "Maps source files through worker pool" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/index.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/index.py "tools/inventory/src/sage_inventory/index.py"
+  }
+  project.scan -> parsers "Parses Python/Cython syntax" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/scan.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/scan.py "tools/inventory/src/sage_inventory/scan.py"
+  }
+  project.index -> project.manual "Joins reference-manual placement" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/index.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/index.py "tools/inventory/src/sage_inventory/index.py"
+  }
+  project.index -> project.packages "Reads distribution package metadata" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/index.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/index.py "tools/inventory/src/sage_inventory/index.py"
+  }
+  project.index -> project.models "Validates/emits typed records" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/index.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/index.py "tools/inventory/src/sage_inventory/index.py"
+  }
+  project.index -> project.records "Writes reproducible source index" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/index.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/index.py "tools/inventory/src/sage_inventory/index.py"
+  }
+  project.coverage -> project.records "Reads selectors/reuse/worklog inputs" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/coverage.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/coverage.py "tools/inventory/src/sage_inventory/coverage.py"
+  }
+  project.coverage -> project.index "Reads indexed modules/entities" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/coverage.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/coverage.py "tools/inventory/src/sage_inventory/coverage.py"
+  }
+  project.reconnaissance -> project.coverage "Reuses classification and counts" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/reconnaissance.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/reconnaissance.py "tools/inventory/src/sage_inventory/reconnaissance.py"
+  }
+  project.evidence -> project.coverage "Reuses record loading/selection" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/evidence.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/evidence.py "tools/inventory/src/sage_inventory/evidence.py"
+  }
+  project.graph -> project.coverage "Loads capability records" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/graph.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/graph.py "tools/inventory/src/sage_inventory/graph.py"
+  }
+  project.reconciliation -> project.index "Reads public category entities" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/category_reconciliation.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/category_reconciliation.py "tools/inventory/src/sage_inventory/category_reconciliation.py"
+  }
+  project.categories -> project.index "Reads index and manual placement" {
+    metadata { evidence ["tools/inventory/src/sage_inventory/categories.py"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/tools/inventory/src/sage_inventory/categories.py "tools/inventory/src/sage_inventory/categories.py"
+  }
+  project.probes.command -> project.probes.quotient "Runs validated runtime construction" {
+    metadata { evidence ["Probes/Main.lean"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/Probes/Main.lean "Probes/Main.lean"
+  }
+  project.probes.quotient -> project.probes.generic "Reuses generic composition" {
+    metadata { evidence ["Probes/RuntimeQuotient.lean"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/Probes/RuntimeQuotient.lean "Probes/RuntimeQuotient.lean"
+  }
+  project.probes.generic -> hex "Calls polynomial evaluation and matrix multiplication" {
+    metadata { evidence ["Probes/RuntimeGeneric.lean"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/Probes/RuntimeGeneric.lean "Probes/RuntimeGeneric.lean"
+  }
+  project.probes.quotient -> hex "Uses native quotient and formal AdjoinRoot" {
+    metadata { evidence ["Probes/RuntimeQuotient.lean"] }
+    link https://github.com/dzackgarza/lean-sage-port/blob/49450d7248234384d3c9505e95ceff05dd343e64/Probes/RuntimeQuotient.lean "Probes/RuntimeQuotient.lean"
+  }
+}
+
+views {
+  view index {
+    title "Repository and external boundaries"
+    include project, sage_source, parsers, hex
+    autoLayout TopBottom
+  }
+  view subsystems of project {
+    title "Major subsystems"
+    include project.cli, project.models, project.index, project.scan, project.manual, project.packages, project.coverage, project.categories, project.reconciliation, project.evidence, project.reconnaissance, project.graph, project.records, project.probes, project.engineering, project.tests, project.workflow
+    autoLayout TopBottom
+  }
+  view overview {
+    title "Implemented inventory and arithmetic boundaries"
+    include project.cli, project.index, project.coverage, project.evidence, project.reconnaissance, project.graph, project.records, project.probes, sage_source, hex
+    autoLayout TopBottom
+  }
+  view inventory {
+    title "Source index and report consumers"
+    include project.index, project.scan, project.manual, project.packages, project.models, project.coverage, project.categories, project.reconciliation, project.evidence, project.reconnaissance, project.graph, parsers
+    autoLayout TopBottom
+  }
+  view arithmetic {
+    title "Executable Lean probe"
+    include probes.*, hex
+    autoLayout TopBottom
+  }
+}
