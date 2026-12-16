@@ -121,6 +121,8 @@ A Tier 1 feedback loop exceeding five minutes requires repair. Preserve test and
 including revision, environment, inputs, setup and nested timing costs. For optimization, first
 record measured costs and their actual multiplicative factors; retain the measured remaining cost.
 Logging must expose application failures and computation context without leaking secrets.
+The [feedback-loop specification](../../specs/000-feedback-loop/spec.md) maps these obligations
+to commands, bounds and timing records and lists the obligations not yet met.
 
 CONTRIBUTING.md carries stable policy identifiers and concrete lessons about contributions.
 Use mathematical assertions at the operation owner and public application paths for user flows.
@@ -147,4 +149,4 @@ Evidence or Governance sections that do not alter principles or scope are patch-
 Review each feature against the constitution before implementation and again before acceptance.
 Complexity violations MUST be justified in writing before the work begins.
 
-**Version**: 1.2.4 | **Ratified**: 2026-11-17 | **Last Amended**: 2026-11-20
+**Version**: 1.2.5 | **Ratified**: 2026-11-17 | **Last Amended**: 2026-12-16

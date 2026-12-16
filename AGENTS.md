@@ -105,6 +105,8 @@ Loops grow slowly, one dependency or one test at a time, so no single step looks
 the frog in slowly heated water never finds the moment to jump.
 Measure them: compare the time of each loop with the cost column above whenever a check feels slow,
 and after each change of the lock.
+The [feedback-loop specification](specs/000-feedback-loop/spec.md) records each loop's command,
+bound and timing record, and which of them are not yet met.
 
 Keep each loop tight:
 
